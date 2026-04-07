@@ -1,29 +1,30 @@
-import { useState } from 'react';
+import { useState } from "react";
 
 function App() {
-  const [input1, setInput1] = useState('');
-  const [input2, setInput2] = useState('');
+  const [input1, setInput1] = useState("");
+  const [input2, setInput2] = useState("");
   const [result, setResult] = useState(null);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   // In a real deployed app, this would be an environment variable
-  const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/calculate';
+  const API_URL =
+    import.meta.env.VITE_API_URL || "http://localhost:5000/api/calculate";
 
   const handleCalculate = async (operation) => {
-    setError('');
+    setError("");
     setResult(null);
-    
-    if (input1 === '' || input2 === '') {
-      setError('Please enter both numbers.');
+
+    if (input1 === "" || input2 === "") {
+      setError("Please enter both numbers.");
       return;
     }
 
     setIsLoading(true);
     try {
       const response = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           num1: parseFloat(input1),
           num2: parseFloat(input2),
@@ -34,7 +35,7 @@ function App() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Calculation failed');
+        throw new Error(data.error || "Calculation failed");
       }
 
       setResult(data.result);
@@ -70,7 +71,7 @@ function App() {
         </div>
 
         <div className="grid grid-cols-2 gap-3 mt-6">
-          {['add', 'subtract', 'multiply', 'divide'].map((op) => (
+          {["add", "subtract", "multiply", "divide"].map((op) => (
             <button
               key={op}
               onClick={() => handleCalculate(op)}
@@ -90,8 +91,12 @@ function App() {
 
         {result !== null && (
           <div className="mt-6 p-6 bg-blue-50 rounded-lg border border-blue-100 text-center">
-            <p className="text-sm text-blue-600 font-semibold uppercase tracking-wider mb-1">Result</p>
-            <p className="text-4xl font-black text-slate-800 break-all">{result}</p>
+            <p className="text-sm text-blue-600 font-semibold uppercase tracking-wider mb-1">
+              Result
+            </p>
+            <p className="text-4xl font-black text-slate-800 break-all">
+              {result}
+            </p>
           </div>
         )}
       </div>
